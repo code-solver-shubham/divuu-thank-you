@@ -1,0 +1,566 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #303747;
+    color: #f5f5f5;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* Floating Hearts */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    animation: floatHeart linear forwards;
+    opacity: 0;
+}
+
+@keyframes floatHeart {
+
+    0% {
+        transform: translateY(0) scale(.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+
+/* Hero */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(255, 190, 210, .12),
+            transparent 30%
+        );
+}
+
+.moon {
+    font-size: 70px;
+
+    animation:
+        moonFloat 4s ease-in-out infinite,
+        glow 3s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes glow {
+
+    0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(255,255,255,.2));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px rgba(255,220,230,.7));
+    }
+}
+
+.small-text,
+.section-small {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 12px;
+    opacity: .65;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: "Caveat", cursive;
+    font-size: clamp(65px, 12vw, 130px);
+    font-weight: 600;
+    line-height: .9;
+}
+
+.hero h1 span {
+    display: block;
+    color: #ffb8ca;
+}
+
+.hero-text {
+    max-width: 650px;
+    margin-top: 35px;
+
+    font-size: 17px;
+    line-height: 1.9;
+
+    opacity: .8;
+}
+
+.scroll {
+    margin-top: 80px;
+    opacity: .5;
+    animation: scrollMove 2s infinite;
+}
+
+@keyframes scrollMove {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+
+/* General Sections */
+
+section {
+    padding: 100px 20px;
+}
+
+.letter {
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    width: min(850px, 100%);
+
+    padding: 55px;
+
+    background: rgba(255,255,255,.055);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.2);
+
+    backdrop-filter: blur(12px);
+
+    transform: translateY(50px);
+    opacity: 0;
+
+    transition: 1s ease;
+}
+
+.card.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.card-title {
+    font-family: "Caveat", cursive;
+
+    font-size: 38px;
+
+    color: #ffbfd0;
+
+    margin-bottom: 35px;
+}
+
+.card p {
+    font-size: 17px;
+
+    line-height: 2;
+
+    margin-bottom: 25px;
+
+    color: rgba(255,255,255,.84);
+}
+
+.highlight {
+    color: #ffbfd0 !important;
+
+    font-family: "Caveat", cursive;
+
+    font-size: 32px !important;
+
+    text-align: center;
+}
+
+
+/* Memories */
+
+.memories {
+    text-align: center;
+}
+
+.memories h2,
+.timeline h2 {
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(45px, 8vw, 80px);
+
+    margin-bottom: 60px;
+}
+
+.memories h2 span,
+.timeline h2 span {
+    color: #ffb8ca;
+    display: block;
+}
+
+
+/* Photos */
+
+.photo-grid {
+    width: min(1000px, 100%);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.photo {
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    border: 1px solid rgba(255,255,255,.1);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+
+    transition: .5s ease;
+}
+
+.photo:nth-child(1) {
+    grid-row: span 2;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+
+    min-height: 250px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: .7s ease;
+}
+
+.photo:hover {
+    transform: translateY(-10px) rotate(1deg);
+}
+
+.photo:hover img {
+    transform: scale(1.08);
+}
+
+
+/* Timeline */
+
+.timeline {
+    max-width: 900px;
+    margin: auto;
+
+    text-align: center;
+}
+
+.timeline-box {
+    text-align: left;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 25px;
+
+    padding: 30px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.dot {
+    min-width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    background: #ffb8ca;
+    color: #303747;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+
+    box-shadow: 0 0 25px rgba(255,184,202,.25);
+}
+
+.timeline-item h3 {
+    font-family: "Caveat", cursive;
+
+    color: #ffbfd0;
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    line-height: 1.8;
+    opacity: .75;
+}
+
+
+/* Promise */
+
+.promise {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.promise-card {
+    width: min(700px, 100%);
+
+    padding: 70px 35px;
+
+    border-radius: 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,190,210,.1),
+            rgba(255,255,255,.03)
+        );
+
+    border: 1px solid rgba(255,190,210,.15);
+
+    box-shadow: 0 30px 90px rgba(0,0,0,.25);
+}
+
+.rose {
+    font-size: 65px;
+
+    animation:
+        roseFloat 3s ease-in-out infinite;
+}
+
+@keyframes roseFloat {
+
+    0%,100% {
+        transform: rotate(-5deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(5deg) translateY(-10px);
+    }
+}
+
+.promise-card h2 {
+    font-family: "Caveat", cursive;
+
+    color: #ffbfd0;
+
+    font-size: 55px;
+
+    margin: 20px 0;
+}
+
+.promise-card p {
+    line-height: 1.9;
+    opacity: .8;
+
+    margin: 15px auto;
+
+    max-width: 550px;
+}
+
+.promise-card h3 {
+    font-family: "Caveat", cursive;
+
+    font-size: 32px;
+
+    color: #ffbfd0;
+
+    margin-top: 30px;
+}
+
+
+/* Final */
+
+.final {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,190,210,.09),
+            transparent 45%
+        );
+}
+
+.final-content {
+    max-width: 800px;
+}
+
+.final h1 {
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(70px, 13vw, 130px);
+
+    color: #ffbfd0;
+
+    margin-bottom: 30px;
+}
+
+.final h2 {
+    font-size: 45px;
+
+    letter-spacing: 5px;
+
+    margin: 25px 0;
+
+    color: #ffbfd0;
+}
+
+.final p {
+    font-size: 17px;
+
+    line-height: 2;
+
+    opacity: .82;
+
+    margin: 20px 0;
+}
+
+.big-line {
+    font-family: "Caveat", cursive;
+
+    font-size: 38px !important;
+
+    color: #ffbfd0;
+
+    opacity: 1 !important;
+}
+
+.signature {
+    margin-top: 60px;
+
+    font-family: "Caveat", cursive;
+
+    font-size: 28px;
+
+    line-height: 1.8;
+}
+
+.signature span {
+    color: #ffbfd0;
+
+    font-size: 42px;
+}
+
+.end {
+    margin-top: 50px;
+
+    font-size: 30px;
+
+    letter-spacing: 15px;
+
+    opacity: .8;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    section {
+        padding: 70px 15px;
+    }
+
+    .card {
+        padding: 30px 22px;
+        border-radius: 22px;
+    }
+
+    .card p {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .photo:nth-child(1) {
+        grid-row: span 1;
+    }
+
+    .photo img {
+        min-height: 200px;
+    }
+
+    .timeline-item {
+        gap: 15px;
+    }
+
+    .hero-text {
+        font-size: 15px;
+    }
+
+    .final p {
+        font-size: 15px;
+    }
+
+    .big-line {
+        font-size: 30px !important;
+    }
+
+  }
